@@ -1,0 +1,14 @@
+command:
+  - uvicorn
+  - backend.main:app
+  - --host
+  - "0.0.0.0"
+  - --port
+  - "8000"
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    value: d70afe7625a1508e
+  - name: CATALOG
+    value: sree_lakebase_catalog
+  - name: DASHBOARD_ID
+    value: 01f11fa73fc610d6a1da4e0fc35c899a

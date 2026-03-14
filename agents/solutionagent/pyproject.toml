@@ -1,0 +1,20 @@
+[project]
+name = "solutionagent"
+version = "0.1.0"
+description = "AI agent that behaves like a senior Databricks Solutions Architect"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=0.42.0",
+    "rich>=14.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.scripts]
+solutionagent = "solutionagent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["solutionagent*"]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"

@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ----------------------------------------------------------------
+     Dark theme (default)
+     ---------------------------------------------------------------- */
+  :root {
+    --savera-bg: #0F0F1A;
+    --savera-surface: #1A1A2E;
+    --savera-surface-light: #232340;
+    --savera-border: #2A2A45;
+    --savera-border-light: #3A3A55;
+    --savera-text: #F1F5F9;
+    --savera-text-secondary: #94A3B8;
+    --savera-text-muted: #64748B;
+    --savera-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+    --savera-shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+    --savera-scrollbar-track: #0F0F1A;
+    --savera-scrollbar-thumb: #2A2A45;
+    --savera-scrollbar-thumb-hover: #3A3A55;
+    --savera-sidebar-bg: #1A1A2E;
+    --savera-sidebar-border: #2A2A45;
+    --savera-card-ring: none;
+    --savera-kpi-accent-opacity: 0;
+  }
+
+  /* ----------------------------------------------------------------
+     Light theme — warm, layered, premium fintech aesthetic
+     ---------------------------------------------------------------- */
+  [data-theme="light"] {
+    /* Warm off-white base with subtle depth */
+    --savera-bg: #F6F7F9;
+    --savera-surface: #FFFFFF;
+    --savera-surface-light: #F0F2F5;
+    --savera-border: #E4E7EC;
+    --savera-border-light: #D0D5DD;
+
+    /* Sharp text hierarchy */
+    --savera-text: #101828;
+    --savera-text-secondary: #344054;
+    --savera-text-muted: #667085;
+
+    /* Layered shadows with subtle blue tint for depth */
+    --savera-shadow-card:
+      0 1px 2px rgba(16, 24, 40, 0.05),
+      0 1px 3px rgba(16, 24, 40, 0.06),
+      0 0 0 1px rgba(16, 24, 40, 0.03);
+    --savera-shadow-card-hover:
+      0 4px 8px -2px rgba(16, 24, 40, 0.08),
+      0 8px 20px -4px rgba(16, 24, 40, 0.06),
+      0 0 0 1px rgba(16, 24, 40, 0.04);
+
+    /* Scrollbar */
+    --savera-scrollbar-track: #F6F7F9;
+    --savera-scrollbar-thumb: #D0D5DD;
+    --savera-scrollbar-thumb-hover: #98A2B3;
+
+    /* Sidebar gets its own tinted surface for visual hierarchy */
+    --savera-sidebar-bg: #FCFCFD;
+    --savera-sidebar-border: #EAECF0;
+
+    /* Subtle ring on cards for crispness */
+    --savera-card-ring: 0 0 0 1px rgba(16, 24, 40, 0.04);
+
+    /* Colored accent bar on KPI cards */
+    --savera-kpi-accent-opacity: 1;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--savera-bg);
+    color: var(--savera-text);
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth transitions when toggling themes */
+  body,
+  aside,
+  .glass-card,
+  nav a,
+  button,
+  th, td {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--savera-scrollbar-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--savera-scrollbar-thumb);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--savera-scrollbar-thumb-hover);
+  }
+}
+
+@layer components {
+  .animate-pulse-subtle {
+    animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse-subtle {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  .skeleton {
+    @apply bg-savera-surface-light rounded animate-pulse-subtle;
+  }
+
+  /* Glass card — dark: frosted glass, light: clean elevated card */
+  .glass-card {
+    @apply bg-savera-surface border border-savera-border rounded-xl shadow-card;
+    backdrop-filter: blur(8px);
+  }
+
+  [data-theme="light"] .glass-card {
+    backdrop-filter: none;
+    border-color: var(--savera-border);
+  }
+
+  .glass-card:hover {
+    @apply shadow-card-hover border-savera-border-light;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-savera-primary to-savera-primary-light;
+  }
+}
